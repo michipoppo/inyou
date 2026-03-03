@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>みちぽと学ぶ！X引用ポスト入門</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      :root {
+        --primary-color: #7b5ea7;
+        --secondary-color: #c9a8e0;
+        --accent-color: #f8b4c8;
+        --background-color: #ffffff;
+        --text-color: #333333;
+      }
+
+      body {
+        font-family: 'Noto Sans JP', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        max-width: 800px; /* Word document width approximation */
+        margin: 0 auto;
+        padding: 40px 20px;
+        line-height: 1.6;
+      }
+
+      /* Header Styles */
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 20px;
+        background-color: #fdf6fa; /* Very light pink background */
+        border-radius: 15px;
+        border: 3px solid var(--secondary-color);
+      }
+
+      .header-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--accent-color);
+        margin-bottom: 15px;
+        background-color: white;
+      }
+
+      h1 {
+        color: var(--primary-color);
+        font-size: 2em;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 0px var(--secondary-color);
+      }
+
+      /* Speech Bubble Styles */
+      .bubble {
+        position: relative;
+        background: #ffffff;
+        border: 3px solid var(--primary-color);
+        border-radius: 20px;
+        padding: 15px 20px;
+        margin: 20px 0;
+        color: var(--text-color);
+        font-weight: bold;
+        display: inline-block;
+        max-width: 90%;
+        box-shadow: 4px 4px 0px var(--secondary-color);
+      }
+
+      .bubble:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border: 15px solid transparent;
+        border-bottom-color: var(--primary-color);
+        border-top: 0;
+        margin-left: -15px;
+        margin-top: -15px;
+      }
+
+      /* Specific bubble orientations if needed, default top point for header */
+      .bubble-left:after {
+        top: 50%;
+        left: 0;
+        border: 15px solid transparent;
+        border-right-color: var(--primary-color);
+        border-left: 0;
+        margin-top: -15px;
+        margin-left: -15px;
+      }
+
+      .michipo-comment {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 20px;
+        margin-bottom: 30px;
+      }
+
+      .michipo-icon-small {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 2px solid var(--accent-color);
+        flex-shrink: 0;
+      }
+
+      .comment-bubble {
+        background: #fff0f5; /* Light pink */
+        border: 2px solid var(--accent-color);
+        border-radius: 15px;
+        padding: 10px 15px;
+        position: relative;
+        font-size: 0.95em;
+        color: var(--primary-color);
+      }
+
+      .comment-bubble:before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 50%;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid var(--accent-color);
+        transform: translateY(-50%);
+      }
+
+      /* Section Styles */
+      section {
+        background: #ffffff;
+        border: 2px solid var(--secondary-color);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 40px;
+        box-shadow: 5px 5px 0px #f0e6f5;
+      }
+
+      h2 {
+        color: var(--primary-color);
+        border-bottom: 3px dashed var(--accent-color);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+      }
+
+      ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+
+      li {
+        margin-bottom: 10px;
+        padding-left: 1.5em;
+        position: relative;
+      }
+
+      li::before {
+        content: '✦';
+        color: var(--accent-color);
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+      }
+
+      /* Card Styles for Section 2 */
+      .card-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .card {
+        background: #fdfaff;
+        border: 1px solid var(--secondary-color);
+        border-radius: 10px;
+        padding: 15px;
+        border-left: 5px solid var(--primary-color);
+      }
+
+      .card h3 {
+        color: var(--primary-color);
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .example-box {
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        color: #555;
+        font-style: italic;
+        border: 1px dashed #ccc;
+      }
+
+      /* Checklist Styles */
+      .checklist li::before {
+        content: '';
+      }
+
+      /* NG List Styles */
+      .ng-list li {
+        color: #d9534f;
+        font-weight: bold;
+      }
+      .ng-list li::before {
+        content: '';
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding: 30px;
+        background-color: var(--secondary-color);
+        border-radius: 20px;
+        color: white;
+      }
+
+      .footer-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid white;
+        margin-bottom: 15px;
+        background-color: white;
+      }
+
+      footer p {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 0;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Responsive adjustments */
+      @media (min-width: 600px) {
+        .card-container {
+          grid-template-columns: 1fr 1fr;
+        }
+        .card:last-child {
+          grid-column: span 2;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <header>
+      <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ先生" class="header-image" data-height-listener-added="true">
+      <h1>みちぽと学ぶ！X引用ポスト入門</h1>
+      <div class="bubble">
+        引用ポストって知ってる？実はいいねの15倍もアルゴリズムのスコアが高いんだよ！<br>うまく使えばフォロワーがぐんぐん増えるよ～！
+      </div>
+    </header>
+
+    <section>
+      <h2>セクション1：なぜ引用ポストが強いの？</h2>
+      <ul>
+        <li>いいねの15倍のアルゴリズムスコア</li>
+        <li>会話の連鎖を生む</li>
+        <li>2段階・3段階の拡散効果</li>
+      </ul>
+
+      <div class="michipo-comment">
+        <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="michipo-icon-small" data-height-listener-added="true">
+        <div class="comment-bubble">
+          いいねするだけじゃもったいない！引用ポストは会話が広がって、どんどん拡散されていくんだよ！
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>セクション2：初心者でもできる！5つの引用の型</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>① 補足説明型 💬</h3>
+          <div class="example-box">
+            例文：「これ補足すると、実は〇〇なんですよね。特に△△の場合は□□になるので、知っておくと役立ちます！」
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>② 共感＋体験談型 ❤️</h3>
+          <div class="example-box">
+            例文：「わかりすぎる…！私も以前〇〇で同じ経験をして、そのとき△△だったんですよね。あれは本当に勉強になりました。」
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>③ 問いかけ型 ❓</h3>
+          <div class="example-box">
+            例文：「これ、すごく共感します。私は〇〇だと思ってるんですが、みなさんはどう感じましたか？ぜひリプで教えてください！」
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>④ 視点追加型 👀</h3>
+          <div class="example-box">
+            例文：「この視点に加えて、〇〇という考え方もあると思います。特に△△な状況だと、□□になることが多くて…」
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⑤ 乗っかり速報型 ⚡</h3>
+          <div class="example-box">
+            例文：「〇〇の話題、今ものすごく注目されてますね！個人的に一番刺さったのは△△の部分で、□□だと思います。」
+          </div>
+        </div>
+      </div>
+
+      <div class="michipo-comment">
+        <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="michipo-icon-small" data-height-listener-added="true">
+        <div class="comment-bubble">最初はどれか1つに絞って練習してみてね！問いかけ型が一番簡単でおすすめだよ！</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>セクション3：引用するときの基本コツ</h2>
+      <ul class="checklist">
+        <li>✅ 引用元をほめながら自分の意見を足す</li>
+        <li>✅ 外部リンクは本文に入れない（コメント欄に入れよう）</li>
+        <li>✅ 末尾に「あなたはどう思う？」など問いかけ</li>
+        <li>✅ 毎日5〜10本の引用から始める</li>
+        <li>✅ バズったら1〜2日他の投稿を休む</li>
+      </ul>
+
+      <div class="michipo-comment">
+        <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="michipo-icon-small" data-height-listener-added="true">
+        <div class="comment-bubble">いきなり完璧じゃなくていい！まず毎日5本引用するところから始めてみてね！</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>セクション4：最初の60分が勝負！</h2>
+      <ul>
+        <li>投稿後60分のエンゲージメントが拡散を決める</li>
+        <li>投稿直後に補足コメントを自分でつける</li>
+        <li>活動時間帯に投稿する</li>
+        <li>来たリプライにはすぐ返信</li>
+      </ul>
+
+      <div class="michipo-comment">
+        <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="michipo-icon-small" data-height-listener-added="true">
+        <div class="comment-bubble">投稿したらすぐスマホを置かないで！最初の1時間が一番大事なんだよ！</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>セクション5：やってはいけないNG行動</h2>
+      <ul class="ng-list">
+        <li>❌ 批判・攻撃的な引用（ブロック・通報でスコア激減）</li>
+        <li>❌ 同じ内容のスパム的連投（アカウント制限のリスク）</li>
+        <li>❌ 引用後に返信を完全無視（会話のチャンスを逃す）</li>
+      </ul>
+
+      <div class="michipo-comment">
+        <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="michipo-icon-small" data-height-listener-added="true">
+        <div class="comment-bubble">引用するときは相手へのリスペクトを忘れずに！批判は絶対NG！</div>
+      </div>
+    </section>
+
+    <footer>
+      <img src="https://www.genspark.ai/api/files/s/M4zoAQcJ" alt="みちぽ" class="footer-image" data-height-listener-added="true">
+      <p>一緒にXを楽しもう！コツコツ続ければ必ず成長できるよ！応援してるよ～！🎀</p>
+    </footer>
+  
+
+</body></html>
